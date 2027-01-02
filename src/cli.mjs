@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { ticketCommand } from "./tickets.mjs";
 import {
   assessChangeImpact,
   finishIteration,
@@ -29,6 +30,10 @@ const args = raw.slice(command ? 1 : 0);
 try {
   let result;
   switch (command || "help") {
+    case "ticket:check":
+    case "ticket:repair":
+      result = await ticketCommand(command,args);
+      break;
     case "init":
       result = await initHarness(args);
       break;
@@ -127,6 +132,7 @@ function printHelp() {
   console.log(`AI.SDLC harness
 
 Usage:
+  ai-sdlc ticket:check|ticket:repair --repo OWNER/REPO --pr NUMBER --key FILE [--head SHA] [--wait-ms N] [--matrix FILE]
   ai-sdlc init [--project-name MyProject]
   ai-sdlc assess --files src/a.ts docs/b.md --applied-skill planning-workflow,readme-writing --active-deliverable "..." --why "..." --target-surface app --lane full-sdlc --boundary "..." --proof "npm test"
   ai-sdlc regress --files src/a.ts docs/b.md --applied-skill testing-real-service-e2e-no-mocks

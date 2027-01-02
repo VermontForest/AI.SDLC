@@ -66,3 +66,7 @@ and affected environment separately.
 During handoff, compare the work record and register. Report missing numbers,
 unassigned reports and missing verification as outstanding. This operating
 procedure adds no release gate or authority to change production systems.
+
+## Recover a missing reference
+
+For a project using SDLC-15, the submitting agent owns recovery through recheck and completion. Find or create the case through authorized intake, correct traceability, rerun the checks and continue the authorized release. An independent worker picks up abandoned requests. Use the installed `ai-sdlc ticket:repair` command, then `ai-sdlc ticket:check` on the final commit. Escalate unresolved evidence, access or a real approval decision. Never manufacture approval, assignment or test results. Retired score and paperwork gates remain retired.
