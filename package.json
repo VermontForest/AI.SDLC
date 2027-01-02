@@ -9,7 +9,7 @@
   },
   "scripts": {
     "test:hooks": "node --test src/codex-hooks.test.mjs",
-    "test": "node scripts/verify-repository.mjs && node src/cli.mjs self-test && npm run test:hooks && node --test tests/automation.test.mjs tests/portfolio.test.mjs",
+    "test": "node scripts/verify-repository.mjs && node src/cli.mjs self-test && npm run test:hooks && node --test tests/automation.test.mjs tests/portfolio.test.mjs tests/tickets.test.mjs",
     "self-test": "node src/cli.mjs self-test",
     "jsm:install": "node src/cli.mjs skills:install",
     "jsm:verify": "node src/cli.mjs skills:verify",

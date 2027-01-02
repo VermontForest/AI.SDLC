@@ -48,6 +48,8 @@ requirements, and external proof belong in the consuming project's
 
 ## Issue ownership
 
+Use [ticket verification and recovery](docs/ticket-recovery.md) in participating projects. The shared command and worker interface preserve ordinary release approvals.
+
 Use the [issue intake procedure](docs/management-sop.md#issue-intake-and-handoff)
 and the project's approved private register. The ticket owns the support
 history. The ledger below tracks the engineering work and evidence. Existing

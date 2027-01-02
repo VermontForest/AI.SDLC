@@ -43,3 +43,5 @@ source, owner, notes and requirement links through every handoff, including
 delegated work. If access is unavailable, record **intake pending** in the
 project's restricted work record and reconcile later. Never invent a number
 or turn a pull request into a second queue. Continue authorized work.
+
+If a project has enabled ticket verification, run `ai-sdlc ticket:repair` on a missing reference, reconcile the matrix, rerun tests and use `ai-sdlc ticket:check` on the final commit. Resume the authorized work. A failed check is an assignment to repair the record. Preserve release holds and escalate only unresolved decisions or access.
