@@ -37,3 +37,13 @@ Suggested scripts:
   "verify:completion": "ai-sdlc verify-completion"
 }
 ```
+
+## Issue tracking
+
+Every issue belongs in the project's single authorized ticket register. Follow
+[the intake procedure](docs/management-sop.md#issue-intake-and-handoff).
+Find the existing ticket before creating one. Carry its verified reference,
+source, owner, notes and requirement links through every handoff, including
+delegated work. If access is unavailable, record **intake pending** in the
+project's restricted work record and reconcile later. Never invent a number
+or turn a pull request into a second queue. Continue authorized work.

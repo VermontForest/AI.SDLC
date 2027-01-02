@@ -46,6 +46,14 @@ AI.SDLC is project-neutral. Product rules, commands, skill choices, provider
 requirements, and external proof belong in the consuming project's
 `harness.config.json`.
 
+## Issue ownership
+
+Use the [issue intake procedure](docs/management-sop.md#issue-intake-and-handoff)
+and the project's approved private register. The ticket owns the support
+history. The ledger below tracks the engineering work and evidence. Existing
+installations need the updated instructions and procedure merged into their
+own files. A template change only reaches new installations automatically.
+
 ## Executable Portfolio Traceability
 
 AI.SDLC now includes a strict portfolio ledger, transition gates, and a human

@@ -25,6 +25,7 @@ still fails when that check is run on purpose; it is not a merge job.
 | SDLC-11: Hosted maintenance uses supported runtimes | pinned checkout/setup-node v7 assertions, Windows/Linux Node 22/24 matrix, Dependabot configuration, clean hosted run |
 | SDLC-12: Metric models, denominators, pending checks, and freshness are honest | duplicate-type and undeclared-required-type regressions, model-separation tests, evidence-timestamp freshness tests, and portal detail assertions |
 | SDLC-13: A release is not complete until hosted publication evidence exists | active publication work item, protected release gate, hosted tag and asset digest verification, and one reviewable ledger-update pull request |
+| SDLC-14 · Carry a verified ticket reference from report to release | Check the parent contract, templates and a fresh installation. On an authorized test queue replay one source event twice, verify one number, confirm a second reporter remains private, simulate unavailable intake and reconcile once. Verify owner, notes, UR, FR and test evidence on readback. The repository tests cover instructions only. |
 
 Run `npm test` on Node 22 or newer. It checks maintained-file spelling, package
 entry points, and the harness behavior, including the retired-gate warnings.

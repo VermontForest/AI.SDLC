@@ -471,6 +471,10 @@ export async function runSelfTest() {
   await writeFile(join(root, "docs", "guide.md"), "# Guide\n\nLast updated: 2026-07-07\n", "utf8");
   await writeFile(join(root, "README.md"), "# Self Test\n", "utf8");
   await initHarness(["--project-name", "Self Test", "--force"], { root });
+  for (const path of ["AGENTS.md", "docs/management-sop.md"]) {
+    const doc = await readFile(join(root, path), "utf8");
+    assert(doc.includes("single authorized ticket register") && doc.includes("intake pending"), `Init missing issue procedure in ${path}`);
+  }
   assert((await readFile(join(root, "AGENTS.md"), "utf8")).includes("Carl is not the assistant's assistant."), "Init must install the responsibility contract");
   const configPath = join(root, "harness.config.json");
   const config = JSON.parse(await readFile(configPath, "utf8"));

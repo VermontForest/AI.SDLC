@@ -42,6 +42,7 @@ for (const surface of config.surfaces) {
 }
 for (const path of ["AGENTS.md", "templates/AGENTS.sdlc.snippet.md", "docs/management-sop.md", "templates/docs/management-sop.md"]) {
   const body = await read(path);
+  assert(body.includes("single authorized ticket register") && body.includes("intake pending"), `${path} missing issue intake rule`);
   assert(body.includes("Carl is not the assistant's assistant."), `${path} missing responsibility rule`);
   assert(/alternatives/i.test(body) && /authentication/i.test(body), `${path} missing escalation boundary`);
 }
