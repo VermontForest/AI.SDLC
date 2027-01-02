@@ -91,15 +91,26 @@ export function matrixUpdate(text,q,record) {
   requireValue(matches.length===1 && matches[0]===line, 'Review the conflicting trace row before continuing.');
   return text;
 }
+export function pageRows(path,get) {
+  const rows=[];
+  const url=new URL(path,'https://api.github.com/');
+  url.searchParams.set('per_page','100');
+  for(let page=1;;page++) {
+    url.searchParams.set('page',String(page));
+    const batch=get(url.pathname.slice(1)+url.search);
+    requireValue(Array.isArray(batch),'Expected a list of GitHub results.');
+    rows.push(...batch);
+    if (batch.length<100) return rows;
+  }
+}
 export function github(path, {body, pages=false, method}={}) {
+  if (pages) return pageRows(path,github);
   const args=['api',path];
-  if (pages) args.push('--paginate','--slurp');
   if (method) args.push('--method',method);
   if (body) args.push('--input','-');
   const r=spawnSync('gh',args,{input:body && JSON.stringify(body),encoding:'utf8',maxBuffer:32*1024*1024,timeout:30000});
   requireValue(r.status===0,'GitHub request failed. Check repository access and retry.');
-  const data=JSON.parse(r.stdout);
-  return pages ? data.flat() : data;
+  return JSON.parse(r.stdout);
 }
 
 export function checkCurrent(repo,number,key,head,get=github) {
