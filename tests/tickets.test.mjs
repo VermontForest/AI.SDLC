@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync} from 'node:crypto';
-import {request,recover,receipt,verifyReceipt,matrixUpdate,checkCurrent} from '../src/tickets.mjs';
+import {pageRows,request,recover,receipt,verifyReceipt,matrixUpdate,checkCurrent} from '../src/tickets.mjs';
 
 const repo='sample/project';
 const pr={number:4,state:'open',base:{repo:{full_name:repo},ref:'main'},
@@ -63,4 +63,14 @@ test('check current head before and after reading verification',()=>{
   let n=0;
   assert.throws(()=>checkCurrent(repo,4,publicKey,q.head,path=>++n===3?{...pr,body:null}:get(path)),/moved/);
   assert.equal(checkCurrent(repo,4,publicKey,q.head,path=>path.includes('/pulls/')?pr:[]),null);
+});
+
+test('page reader handles older clients without truncating or dropping query filters',()=>{
+  const rows=pageRows('repos/sample/project/pulls?state=open&base=main',path=>{
+    assert.match(path,/state=open&base=main&per_page=100&page=[12]$/);
+    return path.endsWith('page=1')?Array(100).fill(1):[2];
+  });
+  assert.equal(rows.length,101);
+  assert.equal(rows.at(-1),2);
+  assert.throws(()=>pageRows('repos/sample/project/pulls',()=>({error:true})));
 });
